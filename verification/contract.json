@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K GIF87a/GIF89a 动画帧与逻辑屏幕解析器，统计帧数、延迟时间总和与全局调色板大小，拒绝截断或零帧流。",
+  "domain": "画布宽高、全局调色板开关、帧数 0..3 与终止符完整度共 32 组 GIF 验证。",
+  "mutant": [
+    "    if frames == 0 || !saw_trailer {",
+    "    if !saw_trailer {"
+  ]
+}
