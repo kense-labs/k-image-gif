@@ -1,6 +1,6 @@
 # k-image-gif
 
-K1405 · 动画图片 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1405 · 动画图片 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K GIF87a/GIF89a 动画帧与逻辑屏幕解析器，统计帧数、延迟时间总和与全局调色板大小，拒绝截断或零帧流。
 
@@ -11,7 +11,7 @@ K1405 · 动画图片 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import image_gif;`：
 
 ```sh
-k add kense-labs/k-image-gif --version "^0.1.0"
+k add kense-labs/k-image-gif --version "^0.1.1"
 k lock
 k audit
 ```
