@@ -1,7 +1,7 @@
 namespace image_gif;
 
 import std;
-import .internal.core;
+import .internal.image_gif_core;
 
 struct GifSummary {
     ok:             bool = false,
@@ -23,19 +23,19 @@ fn gif_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn build_gif_fixture(width: i64, height: i64, frame_count: i64, delay_cs: i64, has_gct: bool, include_trailer: bool) -> u8[>..] {
-    return core::build_gif(width, height, frame_count, delay_cs, has_gct, include_trailer);
+    return image_gif_core::build_gif(width, height, frame_count, delay_cs, has_gct, include_trailer);
 }
 
 fn decode_frames(data: const u8[:]) -> GifSummary {
     if data.len < 13 || data[0] != 71 || data[1] != 73 || data[2] != 70 || data[3] != 56 || (data[4] != 55 && data[4] != 57) || data[5] != 97 {
         return GifSummary { ok: false, rc: 1, .. };
     }
-    let w = core::u16_le(data, 6);
-    let h = core::u16_le(data, 8);
+    let w = image_gif_core::u16_le(data, 6);
+    let h = image_gif_core::u16_le(data, 8);
     if w <= 0 || h <= 0 || w > 8192 || h > 8192 {
         return GifSummary { ok: false, rc: 2, .. };
     }
-    let gct = core::gct_bytes(data[10] as i64);
+    let gct = image_gif_core::gct_bytes(data[10] as i64);
     var pos: i64 = 13 + gct;
     if pos > data.len {
         return GifSummary { ok: false, rc: 3, .. };
@@ -56,7 +56,7 @@ fn decode_frames(data: const u8[:]) -> GifSummary {
             pos += 1;
             if label == 249 {
                 if pos + 6 > data.len || data[pos] != 4 { return GifSummary { ok: false, rc: 3, .. }; }
-                total_delay += core::u16_le(data, pos + 2);
+                total_delay += image_gif_core::u16_le(data, pos + 2);
                 pos += 6;
             } else {
                 while pos < data.len {
@@ -68,7 +68,7 @@ fn decode_frames(data: const u8[:]) -> GifSummary {
             }
         } else if tag == 44 {
             if pos + 10 > data.len { return GifSummary { ok: false, rc: 3, .. }; }
-            let lct = core::gct_bytes(data[pos + 8] as i64);
+            let lct = image_gif_core::gct_bytes(data[pos + 8] as i64);
             pos += 9 + lct;
             if pos >= data.len { return GifSummary { ok: false, rc: 3, .. }; }
             pos += 1;

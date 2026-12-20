@@ -1,4 +1,4 @@
-namespace core;
+namespace image_gif_core;
 
 import std;
 
