@@ -13,7 +13,7 @@ struct GifSummary {
     gct_size:       i64  = 0,
 }
 
-fn gif_diagnostic(rc: i64) -> const u8[:] {
+inline fn gif_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_gif_signature"; }
     if rc == 2 { return "invalid_screen_dimensions"; }
@@ -22,11 +22,11 @@ fn gif_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn build_gif_fixture(width: i64, height: i64, frame_count: i64, delay_cs: i64, has_gct: bool, include_trailer: bool) -> u8[>..] {
+inline fn build_gif_fixture(width: i64, height: i64, frame_count: i64, delay_cs: i64, has_gct: bool, include_trailer: bool) -> u8[>..] {
     return image_gif_core::build_gif(width, height, frame_count, delay_cs, has_gct, include_trailer);
 }
 
-fn decode_frames(data: const u8[:]) -> GifSummary {
+inline fn decode_frames(data: const u8[:]) -> GifSummary {
     if data.len < 13 || data[0] != 71 || data[1] != 73 || data[2] != 70 || data[3] != 56 || (data[4] != 55 && data[4] != 57) || data[5] != 97 {
         return GifSummary { ok: false, rc: 1, .. };
     }
@@ -44,7 +44,7 @@ fn decode_frames(data: const u8[:]) -> GifSummary {
     var total_delay: i64 = 0;
     var saw_trailer = false;
 
-    while pos < data.len {
+    while pos >= 0 && pos < data.len {
         let tag = data[pos] as i64;
         pos += 1;
         if tag == 59 {
@@ -59,7 +59,7 @@ fn decode_frames(data: const u8[:]) -> GifSummary {
                 total_delay += image_gif_core::u16_le(data, pos + 2);
                 pos += 6;
             } else {
-                while pos < data.len {
+                while pos >= 0 && pos < data.len {
                     let sub = data[pos] as i64;
                     pos += 1;
                     if sub == 0 { break; }
@@ -72,7 +72,7 @@ fn decode_frames(data: const u8[:]) -> GifSummary {
             pos += 9 + lct;
             if pos >= data.len { return GifSummary { ok: false, rc: 3, .. }; }
             pos += 1;
-            while pos < data.len {
+            while pos >= 0 && pos < data.len {
                 let sub = data[pos] as i64;
                 pos += 1;
                 if sub == 0 { break; }
